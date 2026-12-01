@@ -1,0 +1,11 @@
+--- a/mt76x02_mcu.c	2022-12-22 23:17:39.000000000 +0800
++++ b/mt76x02_mcu.c	2026-12-01 13:10:59.137606791 +0800
+@@ -65,7 +65,7 @@
+ 		goto out;
+ 
+ 	while (wait_resp) {
+-		skb = mt76_mcu_get_response(&dev->mt76, expires);
++		skb = mt76_mcu_get_response(&dev->mt76, expires, cmd);
+ 		ret = mt76x02_mcu_parse_response(mdev, cmd, skb, seq);
+ 		dev_kfree_skb(skb);
+ 		if (ret != -EAGAIN)
